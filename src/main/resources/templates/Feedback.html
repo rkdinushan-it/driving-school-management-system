@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback - DriveXpert Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /*  CSS design */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.95)),
+                  url('images/istockphoto-1663834641-1024x1024.jpg') no-repeat center center;
+      background-size: cover;
+      background-attachment: fixed;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    nav { width: 100%; padding: 20px 0; text-align: center; background: rgba(5, 8, 16, 0.4); backdrop-filter: blur(10px); }
+    .logo-text { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; text-decoration: none; color: white; }
+    .logo-text span { color: #4285f4; }
+    .feedback-container { max-width: 500px; width: 90%; margin: 40px auto; }
+    .feedback-card { background: rgba(26, 31, 46, 0.9); padding: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 40px rgba(0,0,0,0.6); backdrop-filter: blur(15px); }
+    .form-title { font-family: 'Syne', sans-serif; margin-bottom: 30px; text-align: center; font-size: 26px; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { display: block; margin-bottom: 8px; color: #94a3b8; font-size: 14px; }
+    input, textarea, select { width: 100%; padding: 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3); color: white; outline: none; font-family: inherit; }
+    .btn-submit { width: 100%; padding: 16px; border-radius: 12px; background: #4285f4; color: white; border: none; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.3s; margin-top: 10px; }
+    .btn-submit:hover { background: #3367d6; transform: translateY(-2px); }
+    .reviews-display-area { margin-top: 30px; width: 100%; }
+    footer { padding: 40px; text-align: center; color: #94a3b8; font-size: 14px; }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html" class="logo-text">Drive<span>Xpert</span></a>
+</nav>
+
+<section class="feedback-container">
+  <div class="feedback-card">
+    <h2 class="form-title">Leave a Review</h2>
+    <div class="form-group">
+      <label for="userName">Full Name</label>
+      <input type="text" id="userName" placeholder="Enter your name">
+    </div>
+    <div class="form-group">
+      <label for="userRating">Rating</label>
+      <select id="userRating">
+        <option value="5">⭐⭐⭐⭐⭐ (Excellent)</option>
+        <option value="4">⭐⭐⭐⭐ (Very Good)</option>
+        <option value="3">⭐⭐⭐ (Good)</option>
+        <option value="2">⭐⭐ (Fair)</option>
+        <option value="1">⭐ (Poor)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="userFeedback">Your Experience</label>
+      <textarea id="userFeedback" placeholder="Tell us about our service..." rows="4"></textarea>
+    </div>
+    <button type="button" class="btn-submit" id="submitBtn">Submit Review</button>
+  </div>
+  <div id="reviewsList" class="reviews-display-area"></div>
+</section>
+
+<footer>
+  <p>&copy; 2026 DriveXpert Academy. All rights reserved.</p>
+</footer>
+
+<script>
+  // API URL 
+  var API_URL = "http://localhost:8080/api/feedback";
+
+  document.addEventListener('DOMContentLoaded', fetchReviews);
+
+  async function fetchReviews() {
+      try {
+          const response = await fetch(API_URL);
+          if (!response.ok) throw new Error("Backend connection failed");
+          const data = await response.json();
+          renderReviews(data);
+      } catch (error) {
+          console.warn("Backend වැඩ නැහැ. LocalStorage පාවිච්චි කරනවා.");
+          const localData = JSON.parse(localStorage.getItem('driveXpertReviews')) || [];
+          renderReviews(localData);
+      }
+  }
+
+  async function submitFeedback() {
+      const nameField = document.getElementById("userName");
+      const ratingField = document.getElementById("userRating");
+      const feedbackField = document.getElementById("userFeedback");
+
+      const name = nameField.value.trim();
+      const rating = ratingField.value;
+      const feedback = feedbackField.value.trim();
+
+      if (name === "" || feedback === "") {
+          alert("Please enter both your name and experience.");
+          return;
+      }
+
+      // Java Entity  (studentName, message) Mapping
+      const reviewObj = {
+          studentName: name,
+          rating: parseInt(rating),
+          message: feedback
+      };
+
+      try {
+          const response = await fetch(API_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(reviewObj)
+          });
+
+          if (response.ok) {
+              fetchReviews();
+              nameField.value = "";
+              feedbackField.value = "";
+              ratingField.value = "5";
+              alert("Review submitted successfully!");
+          } else {
+              throw new Error("API error");
+          }
+      } catch (error) {
+          // LocalStorage Fallback
+          let localReviews = JSON.parse(localStorage.getItem('driveXpertReviews')) || [];
+          reviewObj.id = Date.now();
+          localReviews.unshift(reviewObj);
+          localStorage.setItem('driveXpertReviews', JSON.stringify(localReviews));
+          renderReviews(localReviews);
+          alert("Saved locally (Offline mode).");
+      }
+  }
+
+  function renderReviews(data) {
+      const reviewsList = document.getElementById("reviewsList");
+      reviewsList.innerHTML = "";
+
+      // To display the latest data on top
+
+      const displayData = [...data].reverse();
+
+      displayData.forEach((item) => {
+          let stars = "⭐".repeat(item.rating || 5);
+          const reviewItem = document.createElement("div");
+
+          reviewItem.style.cssText = `
+              background: rgba(255, 255, 255, 0.05);
+              padding: 20px;
+              border-radius: 15px;
+              margin-bottom: 20px;
+              border: 1px solid rgba(255, 255, 255, 0.1);
+              position: relative;
+              backdrop-filter: blur(5px);
+          `;
+
+
+          const displayName = item.studentName || item.name || "Anonymous Student";
+          const displayMsg = item.message || item.feedback || "No comment provided";
+
+          reviewItem.innerHTML = `
+              <div style="padding-right: 40px;">
+                  <strong style="color: #4285f4; font-size: 16px;">${displayName}</strong>
+                  <div style="margin: 5px 0;">${stars}</div>
+                  <p style="color: #cbd5e1; margin: 0; font-style: italic;">"${displayMsg}"</p>
+                  <small style="color: #64748b; font-size: 11px; display: block; margin-top: 5px;">Date: ${item.date || "Just now"}</small>
+              </div>
+              <button onclick="deleteReview('${item.id}')" style="
+                  position: absolute;
+                  top: 20px;
+                  right: 20px;
+                  background: none; border: none; color: #ff4d4d; cursor: pointer; font-size: 20px;">🗑️</button>
+          `;
+          reviewsList.appendChild(reviewItem);
+      });
+  }
+
+  async function deleteReview(id) {
+      if (!confirm("Do you want to delete this review?")) return;
+      try {
+          const response = await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+          if (response.ok) {
+              fetchReviews();
+          } else {
+              throw new Error();
+          }
+      } catch (error) {
+          let localReviews = JSON.parse(localStorage.getItem('driveXpertReviews')) || [];
+          localReviews = localReviews.filter(r => r.id != id);
+          localStorage.setItem('driveXpertReviews', JSON.stringify(localReviews));
+          renderReviews(localReviews);
+      }
+  }
+
+  document.getElementById("submitBtn").addEventListener("click", submitFeedback);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,509 @@
+/*
+   =============================================
+   DRIVEXPERT ACADEMY - CLEAN MASTER CSS
+   =============================================
+*/
+
+/* 1. FONTS & VARIABLES */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@800&display=swap');
+
+/* Global variables for consistent colors and styling across the website */
+:root {
+    --bg-dark: #050810;
+    --accent-blue: #4285f4;
+    --accent-light: #60a5fa;
+    --text-main: #f8fafc;
+    --text-dim: #94a3b8;
+    --glass: rgba(15, 23, 42, 0.8);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+/* 2. GLOBAL RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--text-main);
+    background-color: var(--bg-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* 3. VIDEO BACKGROUND SYSTEM (For Home Page) */
+.video-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.bg-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center, rgba(5, 8, 16, 0.4), rgba(5, 8, 16, 0.9));
+    z-index: -1;
+}
+
+/* 4. NAVIGATION BAR */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: rgba(5, 8, 16, 0.5);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+.logo-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    text-decoration: none;
+    color: white;
+}
+
+.logo-text span { color: var(--accent-blue); }
+
+.nav-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--accent-blue); }
+
+/* 5. HERO SECTION */
+.hero {
+    height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h2 {
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    color: var(--text-dim);
+}
+
+.hero-main-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.hero-main-title .blue-text {
+    color: var(--accent-blue);
+}
+
+.hero p {
+    font-size: 18px;
+    color: var(--text-dim);
+    max-width: 600px;
+    margin-bottom: 40px;
+}
+
+/* 6. BUTTONS */
+.btn-group {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-primary {
+    background: var(--accent-blue);
+    color: white;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: var(--accent-light);
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--text-dim);
+    padding: 14px 28px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,0.05);
+    color: white;
+}
+
+/* 7. FORM & CONTAINER STYLES (Fixed for Vertical Layout) */
+.container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 40px;
+    background: var(--glass);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-family: 'Syne', sans-serif;
+    color: var(--accent-blue);
+}
+
+.container input,
+.container textarea {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+    display: block;
+}
+
+.container input:focus,
+.container textarea:focus {
+    border-color: var(--accent-blue);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.container button {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.container button:hover {
+    background: var(--accent-light);
+    transform: translateY(-2px);
+}
+
+.container .link {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+    color: var(--text-dim);
+}
+
+.container .link a {
+    color: var(--accent-blue);
+    text-decoration: none;
+}
+
+/* 8. TABLES */
+.content-section {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 30px;
+    background: var(--glass);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th { color: var(--accent-blue); font-size: 14px; text-transform: uppercase; }
+
+
+table td {
+    padding: 15px;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--border);
+}
+
+/* picture Hover Effect  */
+td img:hover {
+    transform: scale(1.2);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+/* 9. INNER PAGE BACKGROUND (Image Background) */
+.inner-page {
+    background: linear-gradient(rgba(5, 8, 16, 0.8), rgba(5, 8, 16, 0.8)),
+                url('../images/pexels-cesarperez209-733745.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+    min-height: 100vh;
+
+    .instructor-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 20px;
+    }
+
+    .ins-card {
+        background: var(--glass);
+        border-radius: 20px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        transition: 0.3s;
+    }
+
+    .ins-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .ins-header img {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--accent-blue);
+    }
+
+    .ins-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        background: rgba(0,0,0,0.2);
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+    }
+
+    .ins-stats span { display: block; font-size: 18px; font-weight: 700; }
+    .ins-stats label { font-size: 11px; color: var(--text-dim); }
+
+
+}
+
+/* 10. FOOTER */
+footer {
+    text-align: center;
+    padding: 40px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+    margin-top: 50px;
+}
+
+.ftag {
+    display: inline-block;
+    margin: 5px;
+    padding: 4px 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+
+.instructor-img {
+    width: 45px !important;
+    height: 45px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--accent-blue);
+    display: block;
+}
+
+
+.table-ins-img {
+    width: 30px !important;
+    height: 30px !important;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(66, 133, 244, 0.5);
+    display: inline-block;
+    vertical-align: middle;
+}
+
+
+.review-card {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 20px;
+    border-radius: 12px;
+    border-left: 4px solid #4285f4;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+/* Delete (X) button */
+.delete-review {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #ef4444;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.delete-review:hover {
+    transform: scale(1.2);
+    color: #ff6b6b;
+}
+
+.review-card h4 { margin: 0 0 5px 0; color: #4285f4; }
+.review-card .stars { color: #f1c40f; margin-bottom: 10px; }
+.review-card p { color: #cbd5e1; font-size: 14px; margin: 0; }
+
+.feedback-container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.feedback-card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.form-title {
+    color: #4285f4;
+    font-family: 'Syne', sans-serif;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #94a3b8;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid #334155;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.form-group input:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: #4285f4;
+    background: rgba(66, 133, 244, 0.05);
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 15px;
+    background: #4285f4;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #3367d6;
+    transform: translateY(-2px);
+}
+
+/* Reviews Display Style */
+.reviews-header {
+    margin-top: 50px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+    color: white;
+}
+
+/* Relative background container rows housing rendered dynamic feedback loops */
+.review-item {
+    background: rgba(255,255,255,0.02);
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    position: relative;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+body {
+
+   /* General fallback master layout providing a fallback dark textured image theme to standard document roots */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                      url('../images/istockphoto-1663834641-1024x1024.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+

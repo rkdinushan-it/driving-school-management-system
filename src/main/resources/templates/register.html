@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | DriveXpert Academy</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #4285f4;
+            --bg-dark: #0f172a;
+            --card-bg: rgba(26, 31, 46, 0.9);
+            --text-dim: #94a3b8;
+            --input-bg: rgba(0, 0, 0, 0.3);
+        }
+        
+         /* Background picture */
+        
+        body.inner-page {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            /* bg colour */
+            background: linear-gradient(rgba(15, 23, 42, 0.5), rgba(15, 23, 42, 0.85)),
+                        url('images/pexels-cesarperez209-733745.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .form-container {
+            max-width: 450px;
+            width: 90%;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: var(--input-bg);
+            color: white;
+            box-sizing: border-box;
+            font-size: 15px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--accent);
+            background: rgba(66, 133, 244, 0.05);
+            box-shadow: 0 0 0 4px rgba(66, 133, 244, 0.1);
+        }
+
+        .btn-register, .btn-done {
+            width: 100%;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-register:hover, .btn-done:hover {
+            background: #3367d6;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(66, 133, 244, 0.4);
+        }
+
+        .btn-register:disabled {
+            background: #555;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success Message Box */
+        #successMessage {
+            display: none; /* */
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .success-box {
+            padding: 10px;
+        }
+
+        .success-box h2 {
+            color: #4ade80;
+            font-size: 30px;
+        }
+
+        .success-box p {
+            color: var(--text-dim);
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+
+<body class="inner-page">
+
+<div class="form-container">
+
+    <!-- 1. Registration Form Section -->
+    <div id="registrationFormSection">
+        <h2>🚗 Online Registration</h2>
+        <form id="regForm" class="form-group">
+            <input type="text" id="name" placeholder="Full Name" required>
+            <input type="number" id="age" placeholder="Age" required>
+            <input type="text" id="nic" placeholder="NIC Number" required>
+            <textarea id="address" placeholder="Address" required style="height: 80px;"></textarea>
+            <input type="text" id="phone" placeholder="Phone Number (e.g. 0771234567)" required>
+            <input type="email" id="email" placeholder="Email Address" required>
+            <input type="password" id="password" placeholder="Create Password" required>
+
+            <button type="button" id="registerBtn" class="btn-register" onclick="handleRegistration()">Register Now</button>
+
+            </button>
+        </form>
+    </div>
+
+    <!-- 2. Success Message  -->
+    <div id="successMessage">
+        <div class="success-box">
+            <div style="font-size: 60px; margin-bottom: 15px;">✅</div>
+            <h2>Success!</h2>
+            <p>Your account has been created successfully. <br> Welcome to DriveXpert Academy.</p>
+
+            <!-- button click Reload  -->
+            <button class="btn-done" onclick="location.reload()">Done</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- External JS  -->
+<script src="js/register.js"></script>
+
+</body>
+</html>

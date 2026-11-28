@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveXpert Academy – Driving School Management System</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    <!-- CSS (Thymeleaf ) -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- 1. VIDEO BACKGROUND -->
+<div class="video-wrapper">
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="images/13127658_1920_1080_24fps.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+<div class="video-overlay"></div>
+
+<!-- 2. NAVIGATION BAR -->
+<nav>
+    <a href="/" class="logo-text">
+        DriveXpert <span>Academy</span>
+    </a>
+    <div class="nav-links">
+        <a href="/register">Clients</a>
+        <a href="/contact">Instructors</a>
+        <a href="/courses">Courses</a>
+        <a href="/booking">Vehicles</a>
+        <a href="/payment?action=list">💳 Payments</a>
+
+        <a href="/Feedback">Feedback</a>
+    </div>
+</nav>
+
+<!-- 3. HERO SECTION -->
+<section class="hero">
+    <!-- Dashboard Badge -->
+    <h2>Driving School Management System</h2>
+
+    <!-- Main Title -->
+    <h1 class="hero-main-title">
+        DriveXpert <span class="blue-text">Academy</span>
+    </h1>
+
+    <p>Your journey to the road starts here.<br>Welcome to DriveXpert Academy</p>
+
+    <p><strong>Driving School Registration & Scheduling System</strong></p>
+
+    <!-- Buttons Group (Image 036d1b ි) -->
+    <div class="btn-group">
+        <a href="/payment?action=list" class="btn-primary">
+            💳 Open Payment Module
+        </a>
+        <a href="/admin" class="btn-outline">
+            ⚙️ Admin Dashboard
+        </a>
+    </div>
+</section>
+
+<!-- 4. FOOTER -->
+<footer>
+    <div class="footer-copy">
+        <strong>DriveXpert Academy</strong>
+        <p>Spring Boot | Thymeleaf | MySQL | CSS3</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="/js/script.js"></script>
+<aside style="position:fixed;bottom:18px;right:18px;z-index:9999;display:flex;gap:10px;flex-wrap:wrap"><a href="/queue" style="background:#4285f4;color:white;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:bold">📋 Lesson Queue</a><a href="/team" style="background:#1e293b;color:white;padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:bold">👥 Group 22</a></aside></body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveXpert | Admin Dashboard</title>
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body.admin-page {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.95)),
+                        url('images/pexels-cesarperez209-733745.jpg') no-repeat center center;
+            background-size: cover;
+            background-attachment: fixed;
+            margin: 0;
+            color: white;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .dashboard-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-section h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+        }
+
+        .card {
+            background: rgba(26, 31, 46, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            overflow-x: auto;
+        }
+
+        .card-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #4285f4;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px;
+            color: #94a3b8;
+            font-size: 14px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 15px;
+        }
+
+        .status-badge {
+            background: rgba(66, 133, 244, 0.2);
+            color: #4285f4;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Loading Spinner/Text style */
+        .loading-text {
+            text-align: center;
+            color: #94a3b8;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body class="admin-page">
+
+<div class="dashboard-wrapper">
+    <div class="header-section">
+        <h1>🚗 DriveXpert Admin <span style="color: #4285f4;">Dashboard</span></h1>
+    </div>
+
+    <!-- 1. Registered Clients List  -->
+    <div class="card">
+        <div class="card-title">👥 Registered Clients</div>
+        <table>
+            <thead>
+            <tr>
+                <th>STUDENT ID</th>
+                <th>FULL NAME</th>
+                <th>PHONE NUMBER</th>
+                <th>STATUS</th>
+                <th style="text-align: center;">ACTION</th>
+            </tr>
+            </thead>
+            <!-- JavaScript -->
+            <tbody id="clientTableBody">
+            <tr>
+                <td colspan="5" class="loading-text">Fetching data from server...</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 2. Recent Payments Table -->
+    <div class="card">
+        <div class="card-title">💳 Recent Payments</div>
+        <table>
+            <thead>
+            <tr>
+                <th>PAYMENT ID</th>
+                <th>STUDENT NAME</th>
+                <th>AMOUNT PAID</th>
+                <th>PAYMENT DATE</th>
+                <th>STATUS</th>
+                <th style="text-align: center;">ACTION</th>
+            </tr>
+            </thead>
+            <tbody id="paymentTableBody">
+            <tr>
+                <td colspan="6" class="loading-text">No payments recorded yet.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- admin js file connect -->
+<script src="js/admin.js"></script>
+
+</body>
+</html>
